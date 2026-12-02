@@ -22,12 +22,19 @@
     box.style.display = 'block';
     $('chTop').innerHTML = '<div class="muted">正在生成方案…</div>';
     try {
-      const r = await fetch('/api/lead/channels', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const j = await r.json();
-      if (!r.ok || !j.ok) throw new Error(j.error || '生成失败');
+      let j;
+      try {
+        const r = await fetch('/api/lead/channels', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const body = await r.json();
+        if (!r.ok || !body.ok) throw new Error(body.error || '生成失败');
+        j = body;
+      } catch (apiErr) {
+        if (!window.LeadEngine) throw apiErr;
+        j = window.LeadEngine.recommendChannels(payload); // Pages 无后端时本地计算
+      }
       render(j);
     } catch (e) {
       $('chTop').innerHTML = '<div class="card" style="color:var(--red)">' + esc(e.message) + '</div>';
