@@ -1,7 +1,7 @@
 /* 由 scripts/gen-kb-static.js 从 knowledge/data.js 自动生成，请勿手改 */
 window.KB_STATIC = {
   "version": "第 1 课 · 2026-12-01",
-  "METRICS": [
+  "metrics": [
     {
       "key": "ctr",
       "name": "CTR 点击率",
@@ -67,7 +67,7 @@ window.KB_STATIC = {
       "example": "4000×60%=2400元"
     }
   ],
-  "WAYS": [
+  "ways": [
     {
       "key": "jieliu",
       "name": "节流（截流）",
@@ -123,7 +123,7 @@ window.KB_STATIC = {
       "fit": "最后一步：验证跑通后才砸钱"
     }
   ],
-  "NEED_STATE": [
+  "needState": [
     {
       "key": "expressed",
       "label": "已公开表达需求（求助帖/评论吐槽）",
@@ -181,7 +181,7 @@ window.KB_STATIC = {
       "why": "投流是最后一步：跑通了才开始花钱放大"
     }
   ],
-  "CHANNELS": [
+  "channels": [
     {
       "key": "weixin",
       "name": "微信私域 / 人脉验证",
@@ -302,63 +302,7 @@ window.KB_STATIC = {
       ]
     }
   ],
-  "DIAG_RULES": [
-    {
-      "id": "volume",
-      "level": "block",
-      "title": "数据量级不足，先放大漏斗开口",
-      "detail": "曝光不足 1000 时无法支撑任何优化结论。唯一动作：先把曝光做到 1 万、10 万（铺量/小额加热），再谈优化。"
-    },
-    {
-      "id": "imp-low",
-      "level": "high",
-      "title": "曝光少 → 优先排查渠道分发与覆盖人群",
-      "detail": "检查：渠道选对了吗？定向太窄吗？预算够吗？先解决分发问题再看后面环节。"
-    },
-    {
-      "id": "ctr-low",
-      "level": "high",
-      "title": "曝光高点击少 → 查人群匹配、标题与素材",
-      "detail": "CTR < 3%：素材衰减了吗？标题钩子对不上人群吗？要么换人群包，要么换标题素材。注意：便宜的流量可能牺牲精准率，通盘看。"
-    },
-    {
-      "id": "reach-low",
-      "level": "high",
-      "title": "点击多到达少 → 查链路",
-      "detail": "加载速度太慢、跳转 bug、落地页前多了一步。优化链路：一步直达，减少流失。"
-    },
-    {
-      "id": "try-low",
-      "level": "mid",
-      "title": "到达多试用少 → 查产品价值、页面与体验门槛",
-      "detail": "页面有没有讲清价值？体验门槛（注册/付费墙）是不是太高？先给最小可体验结果。"
-    },
-    {
-      "id": "close-low",
-      "level": "high",
-      "title": "试用/线索多成交少 → 查产品效果、价格与信任",
-      "detail": "价格 objections？案例与信任背书不够？转化型内容（直接体验结果）缺失？补信任型与转化型内容。"
-    },
-    {
-      "id": "profit-low",
-      "level": "block",
-      "title": "有收入但亏损 → 毛利率问题，不是投放问题",
-      "detail": "ROAS 已不低仍亏损，说明产品成本/定价/交付成本太高。案例：毛利率 60% 利润 1400，毛利率 20% 亏 200。先算细账再投钱。"
-    },
-    {
-      "id": "roas-low",
-      "level": "mid",
-      "title": "ROAS 偏低 → 查获客成本与转化率",
-      "detail": "对比 CPL/CPA 与同行；精准度不够则收窄人群（宁可贵一点买到精准用户）。"
-    },
-    {
-      "id": "multi",
-      "level": "high",
-      "title": "多环节同时异常 → 控制变量，一次只调一件事",
-      "detail": "按优先级排序，验证一个再做第二个，否则越调越乱。除非产品做错才推翻重来。"
-    }
-  ],
-  "PROFILE_DIMS": [
+  "profileDims": [
     "行业角色",
     "使用场景",
     "核心痛点",
@@ -366,7 +310,7 @@ window.KB_STATIC = {
     "购买出发点（什么触发行动）",
     "购买结果（想买到什么）"
   ],
-  "ALLOCATION": [
+  "allocation": [
     {
       "source": "公开搜索",
       "count": 30,
@@ -393,7 +337,7 @@ window.KB_STATIC = {
       "how": "竞品用户群、评价区、吐槽帖"
     }
   ],
-  "FIRST_CHANNEL": {
+  "firstChannel": {
     "fourQuestions": [
       "人群匹配吗？（不过关就不用往下答，回去换产品/功能/价值）",
       "触达可行吗？",
@@ -409,7 +353,7 @@ window.KB_STATIC = {
     "verifyTarget": "有效沟通 10 次 → 真实试用 3 次（高比例）；10 沟通 1 试用也可接受",
     "aiPrompt": "我的产品是 ___，目标客户是 ___。请给出第一批 100 个潜在客户的寻找计划、可能出现的位置、寻找方向、筛选条件和记录字段，明确哪些是待验证假设。不要编造客户名单或市场数据。"
   },
-  "CASES": [
+  "cases": [
     {
       "product": "企业 AI 报表",
       "profile": "制造业管理者/生产负责人，痛点明确但未必知道 AI 能解决",
@@ -435,7 +379,7 @@ window.KB_STATIC = {
       "reason": "有明确搜索意图且需要内容建立信任"
     }
   ],
-  "CONTENT_TYPES": [
+  "contentTypes": [
     {
       "key": "traffic",
       "name": "流量型内容",
