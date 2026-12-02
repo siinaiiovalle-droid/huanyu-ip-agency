@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>获客工作台 · 知识库与工作方法 | 壹号引擎</title>
+<meta name="description" content="壹号引擎专业获客知识库：流量类型、六种获客方式、关键指标体系、漏斗诊断表、购买画像、第一渠道选择方法。">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .k-tbl { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .k-tbl th, .k-tbl td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .k-tbl th { color:var(--text-faint); font-weight:600; white-space:nowrap; }
+  .belief { padding:16px 18px; border-radius:var(--radius); border:1px solid var(--line); background:var(--panel); font-size:13.5px; line-height:1.7; }
+  .belief b { color:var(--cyan); }
+  .tool-entry { display:block; padding:26px; border-radius:var(--radius); border:1px solid var(--line); background:linear-gradient(140deg, rgba(77,212,255,.1), rgba(255,255,255,.02)); transition:.2s; color:var(--text); }
+  .tool-entry:hover { transform:translateY(-3px); border-color:var(--cyan); box-shadow:var(--shadow); }
+  .tool-entry h3 { margin:0 0 6px; }
+  .tool-entry p { margin:0; font-size:13.5px; color:var(--text-dim); }
+  .st-map { display:grid; gap:10px; }
+  .st-row { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; font-size:13.5px; padding:12px 16px; border:1px solid var(--line); border-radius:var(--radius); }
+  .arrow { color:var(--gold); font-weight:800; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/"><span class="mark">壹</span><span>壹号引擎<small>NO.1 ENGINE</small></span></a>
+    <div class="nav-links">
+      <a href="/">首页</a><a href="ip.html">IP 建立与咨询</a><a href="ads.html">流量投放</a>
+      <a href="topics.html">选题会</a><a href="cases.html">案例战绩</a><a href="kb.html">获客工作台</a><a href="training.html">课程体系</a><a href="about.html">关于合作</a>
+    </div>
+    <a class="nav-cta" href="tools-acquire.html">指标分析</a>
+    <button class="nav-toggle">菜单</button>
+  </div>
+</nav>
+
+<header class="topic-hero">
+  <div class="wrap">
+    <span class="eyebrow">专业获客 · 工作台 <span id="kbVer"></span></span>
+    <h1>获客工作台：<span class="grad-text">方法论 + 两个工具</span></h1>
+    <p class="lead">
+      公司五大业务：<strong>精准投流 · 专业获客 · 爆火内容策划 · 用户增长 · 产品推广</strong>（<a href="training.html" style="color:var(--cyan)">课程体系</a>）。这里是「专业获客」的知识库与工作方法（来自内部课程第 1 课），
+      配套两个日常工具：拿到数据用指标分析，要开新渠道用渠道顾问。第 2 课（人群拆解）起的内容解锁后继续补充。
+    </p>
+  </div>
+</header>
+
+<section class="sec" style="padding-top:26px">
+  <div class="wrap">
+
+    <div class="grid g2">
+      <a class="tool-entry" href="tools-acquire.html">
+        <h3>工具一 · 获客指标分析 <span class="chip cy">数据 → 动作</span></h3>
+        <p>输入/上传漏斗数据，自动算 CTR/CPC/CVR/CPL/CPA/CAC/ROAS 与毛利，按投手排查表定位瓶颈、给出下一步动作。</p>
+      </a>
+      <a class="tool-entry" href="tools-channel.html">
+        <h3>工具二 · 获客渠道顾问 <span class="chip gd">需求 → 打法</span></h3>
+        <p>输入产品与需求，输出渠道组合与详细打法、验证目标（10 沟通 3 试用）、100 个潜在客户寻找计划与 AI 调研提示词。</p>
+      </a>
+    </div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <span class="eyebrow">Beliefs</span>
+      <h2>先记住这六条底层认知</h2>
+    </div>
+    <div class="grid g3" id="beliefBox"></div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <span class="eyebrow">Metrics</span>
+      <h2>关键指标体系：流量 / 转化 / 商业三层效率</h2>
+      <p class="lead">标准案例：广告费 1000 元 → 1 万曝光 → 500 点击 → 400 到达 → 40 留资 → 4 单 × 客单价 1000。所有数据都是用来发现问题的，因为一定有问题。</p>
+    </div>
+    <div class="card" style="overflow-x:auto"><table class="k-tbl" id="metricTbl"></table></div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <span class="eyebrow">Six Ways</span>
+      <h2>六种获客方式与推荐顺位</h2>
+    </div>
+    <div class="card" style="overflow-x:auto"><table class="k-tbl" id="wayTbl"></table></div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <span class="eyebrow">Mapping</span>
+      <h2>客户需求状态 → 该用什么方式</h2>
+    </div>
+    <div class="st-map" id="stateBox"></div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <span class="eyebrow">Funnel</span>
+      <h2>漏斗诊断表（投手的肌肉记忆）</h2>
+      <p class="lead">铁律：数据量级太小先放大开口；多环节异常时控制变量，一次只调一件事；CAC 低、ROAS 高都不等于赚钱。</p>
+    </div>
+    <div class="card" style="overflow-x:auto"><table class="k-tbl" id="diagTbl"></table></div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <span class="eyebrow">Profile</span>
+      <h2>购买画像 ≠ 用户画像</h2>
+      <p class="lead">从身份标签走向购买场景：拆到「每周直播 2-3 次的知识主播，切片成本高」这个颗粒度才算到位。用户有痛点不买，是缺一个行动触发点。</p>
+    </div>
+    <div class="checks-like grid g3" id="dimsBox"></div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <span class="eyebrow">100 Leads</span>
+      <h2>第一批 100 个潜在客户怎么找</h2>
+    </div>
+    <div class="card" style="padding:8px 16px" id="allocBox"></div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <span class="eyebrow">Cases</span>
+      <h2>四个产品的路径判断（示例）</h2>
+    </div>
+    <div class="grid g2" id="caseBox"></div>
+
+    <div class="sec-head" style="margin-top:44px">
+      <span class="eyebrow">Content</span>
+      <h2>三类内容，服务同一个产品</h2>
+    </div>
+    <div class="grid g3" id="ctBox"></div>
+
+    <div class="card" style="margin-top:44px;padding:28px;background:rgba(255,210,77,.06)">
+      <h3 style="margin-bottom:10px">标准工作流（把方法论变成日常动作）</h3>
+      <p class="muted" style="font-size:14px;line-height:2;margin:0">
+        拆产品（购买画像六维度）→ 画流量地图（内容地图 + 搜索地图）→ 找 100 个潜在客户（30/25/20/15/10）→
+        选第一渠道（四问打分，只选一个）→ 小额验证（节流/搜索先跑，跑通再加热，最后信息流）→
+        每天读数（三层效率）→ 控制变量优化 → 复盘归档回本页。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <div class="logo"><span class="mark">壹</span><span>壹号引擎<small>NO.1 ENGINE</small></span></div>
+      <p class="muted" style="font-size:14px;margin-top:14px">公司五大业务：精准投流 · 专业获客 · 爆火内容策划 · 用户增长 · 产品推广。</p>
+    </div>
+    <div><h5>获客工作台</h5><ul><li><a href="kb.html">知识库</a></li><li><a href="tools-acquire.html">指标分析</a></li><li><a href="tools-channel.html">渠道顾问</a></li></ul></div>
+    <div><h5>业务</h5><ul><li><a href="ads.html">精准投流</a></li><li><a href="ip.html">IP 建立与咨询</a></li><li><a href="topics.html">选题会</a></li></ul></div>
+    <div><h5>联系</h5><ul><li>bd@no1engine.com</li><li>工作日 10:00 - 19:00</li><li><a href="admin.html">选题后台</a></li></ul></div>
+  </div>
+  <div class="wrap copy"><span>© 2026 壹号引擎数字营销有限公司</span><span>做第一的 IP · 做第一的投放</span></div>
+</footer>
+
+<script>
+(function () {
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const BELIEFS = [
+    ['自然流不是零成本', '它的成本是内容、时间与持续运营；付费流才是现金。选哪种成本，看哪种对你效率更高。'],
+    ['可以不做自媒体，但一定要做流量', '自媒体经营 IP 账号（长期）；获客要的是马上能转化的有效线索（短平快、要闭环）。'],
+    ['有效线索五条标准', '有效的、精准的、高价值的、高转化的、低成本的。只有线索不行，必须能转化。'],
+    ['获客是花钱买确定性', '账号今天做明天连 10 个粉丝都没有；渠道找对，一周到一个月就能有第一批流量。'],
+    ['AI 只改变生产端产能', '不改变流量分配与收益分配。要么铺量大，要么单条转化率高 10 倍，只有这两条路。'],
+    ['做自然流 = 靠理解抢流量', '必须抢过比你有钱的机构。要么死磕内容（天赋），要么死磕策略（可学习）。']
+  ];
+  document.getElementById('beliefBox').innerHTML = BELIEFS.map(([t, v]) =>
+    '<div class="belief"><b>' + t + '</b><br>' + esc(v) + '</div>').join('');
+
+  fetch('/api/kb/overview').then((r) => r.json()).then((k) => {
+    document.getElementById('kbVer').textContent = k.version || '';
+    document.getElementById('metricTbl').innerHTML =
+      '<tr><th>层</th><th>指标</th><th>公式</th><th>案例</th><th>提醒</th></tr>' +
+      k.metrics.map((m) => '<tr><td style="color:var(--cyan)">' + esc(m.layer) + '</td><td><b>' + esc(m.name) + '</b></td><td>' + esc(m.formula) + '</td><td>' + esc(m.example) + '</td><td class="muted" style="font-size:12.5px">' + esc(m.note) + '</td></tr>').join('');
+
+    document.getElementById('wayTbl').innerHTML =
+      '<tr><th>顺位</th><th>方式</th><th>一句话</th><th>典型场景</th><th>成本</th><th>适合</th></tr>' +
+      k.ways.map((w) => '<tr><td><b style="color:var(--gold)">#' + w.rank + '</b></td><td><b>' + esc(w.name) + '</b></td><td>' + esc(w.desc) + '</td><td>' + esc(w.scenes) + '</td><td>' + esc(w.cost) + '</td><td class="muted" style="font-size:12.5px">' + esc(w.fit) + '</td></tr>').join('');
+
+    document.getElementById('stateBox').innerHTML = k.needState.map((s) =>
+      '<div class="st-row"><span>' + esc(s.label) + '</span><span class="arrow">→</span><span><b style="color:var(--cyan)">' + esc(s.main.map((m) => (k.ways.find((w) => w.key === m) || {}).name || m).join(' + ')) + '</b> <span class="muted" style="font-size:12.5px">' + esc(s.why) + '</span></span></div>').join('');
+
+    const DIAG = [
+      ['曝光少', '渠道分发、覆盖人群'],
+      ['曝光高、点击少', '人群匹配、标题、素材'],
+      ['点击多、到达少', '加载速度、跳转 bug、链路多一步'],
+      ['到达多、试用少', '产品价值、页面、体验门槛'],
+      ['试用多、成交少', '产品效果、价格、信任'],
+      ['成交多、利润低', '产品成本、定价、获客成本、交付成本']
+    ];
+    document.getElementById('diagTbl').innerHTML =
+      '<tr><th>数据表现</th><th>优先排查</th></tr>' +
+      DIAG.map(([a, b]) => '<tr><td><b>' + a + '</b></td><td>' + esc(b) + '</td></tr>').join('');
+
+    document.getElementById('dimsBox').innerHTML = k.profileDims.map((d) =>
+      '<div class="belief">' + esc(d) + '</div>').join('');
+
+    document.getElementById('allocBox').innerHTML = k.allocation.map((a) =>
+      '<div class="st-row" style="grid-template-columns:1.2fr 70px 2fr"><span>' + esc(a.source) + '</span><b style="color:var(--cyan);font-size:16px">' + a.count + ' 个</b><span class="muted" style="font-size:13px">' + esc(a.how) + '</span></div>').join('');
+
+    document.getElementById('caseBox').innerHTML = k.cases.map((c) =>
+      '<div class="card"><h4 style="margin:0 0 8px">' + esc(c.product) + '</h4><p class="muted" style="font-size:13px;margin:0 0 8px">' + esc(c.profile) + '</p><p style="font-size:13.5px;margin:0"><b style="color:var(--gold)">路径：</b>' + esc(c.path) + '</p><p class="muted" style="font-size:12.5px;margin:6px 0 0">' + esc(c.reason) + '</p></div>').join('');
+
+    document.getElementById('ctBox').innerHTML = k.contentTypes.map((c) =>
+      '<div class="card"><h4 style="margin:0 0 6px">' + esc(c.name) + ' <span class="chip" style="margin-left:4px">' + esc(c.stage) + '</span></h4><p class="muted" style="font-size:13.5px;margin:0">' + esc(c.desc) + '</p></div>').join('');
+  });
+})();
+</script>
+</body>
+</html>
