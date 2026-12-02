@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>获客指标分析 · 把漏斗数据变成动作 | 壹号引擎</title>
+<meta name="description" content="上传或输入投放漏斗数据，自动计算 CTR/CPC/CVR/CPL/CPA/CAC/ROAS，按成熟投手排查表定位瓶颈并给出优化动作。">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  .lf-form { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .lf-form label { display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--text-dim); }
+  .lf-form input, .lf-form select { width:100%; min-width:0; }
+  .lf-rate { display:grid; gap:10px; margin-top:14px; }
+  .lf-rate-row { display:grid; grid-template-columns:130px 1fr 90px; gap:12px; align-items:center; font-size:13.5px; }
+  .lf-bar { height:10px; border-radius:999px; background:rgba(255,255,255,.07); overflow:hidden; }
+  .lf-bar i { display:block; height:100%; border-radius:999px; background:var(--grad); transition:.4s; }
+  .m-card { padding:18px; border-radius:var(--radius); border:1px solid var(--line); background:var(--panel); }
+  .m-card .k { font-size:12.5px; color:var(--text-faint); }
+  .m-card .v { font-size:24px; font-weight:800; margin:4px 0 2px; letter-spacing:-.5px; }
+  .m-card .r { font-size:12px; color:var(--text-dim); }
+  .diag { padding:18px 20px; border-radius:var(--radius); border:1px solid var(--line); margin-bottom:12px; }
+  .diag.high { border-color:rgba(255,92,92,.4); background:rgba(255,92,92,.07); }
+  .diag.block { border-color:rgba(255,210,77,.45); background:rgba(255,210,77,.08); }
+  .diag.mid { border-color:rgba(77,212,255,.35); background:rgba(77,212,255,.06); }
+  .diag b { display:block; margin-bottom:6px; }
+  .diag p { margin:0; font-size:13.5px; color:var(--text-dim); }
+  .act li { margin-bottom:8px; }
+  .upload-zone { border:1.5px dashed var(--line-strong); border-radius:var(--radius); padding:22px; text-align:center; color:var(--text-dim); font-size:13.5px; cursor:pointer; transition:.2s; }
+  .upload-zone:hover { border-color:var(--cyan); color:var(--text); }
+  .kv-tbl { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .kv-tbl td, .kv-tbl th { padding:9px 12px; border-bottom:1px solid var(--line); text-align:left; }
+  .kv-tbl th { color:var(--text-faint); font-weight:600; }
+  @media (max-width:900px){ .lf-form { grid-template-columns:1fr 1fr; } }
+  @media (max-width:600px){ .lf-form { grid-template-columns:1fr; } .lf-rate-row { grid-template-columns:90px 1fr 70px; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/"><span class="mark">壹</span><span>壹号引擎<small>NO.1 ENGINE</small></span></a>
+    <div class="nav-links">
+      <a href="/">首页</a><a href="/ip.html">IP 建立与咨询</a><a href="/ads.html">流量投放</a>
+      <a href="/topics.html">选题会</a><a href="/cases.html">案例战绩</a><a href="/kb.html">获客工作台</a><a href="/training.html">课程体系</a><a href="/about.html">关于合作</a>
+    </div>
+    <a class="nav-cta" href="/tools-channel.html">渠道顾问</a>
+    <button class="nav-toggle">菜单</button>
+  </div>
+</nav>
+
+<header class="topic-hero">
+  <div class="wrap">
+    <span class="eyebrow">专业获客 · 工具一</span>
+    <h1>获客指标分析：<span class="grad-text">把漏斗数据变成动作</span></h1>
+    <p class="lead">
+      上传或输入投放漏斗数据（文本、表格、后台截图配文均可），自动算出 <strong>CTR / CPC / CVR / CPL / CPA / CAC / ROAS / 毛利</strong>，
+      对照成熟投手的排查表定位瓶颈，并给出<strong>下一步该调什么</strong>。
+      方法论来自《一人公司流量获客全指南》：流量效率看触达、转化效率看行动、商业效率看回报。
+    </p>
+    <p style="margin-top:14px"><a class="btn sm ghost" href="/kb.html">← 返回获客工作台</a>
+    <a class="btn sm" href="#form">↓ 开始分析</a></p>
+  </div>
+</header>
+
+<section class="sec" id="form" style="padding-top:26px">
+  <div class="wrap">
+
+    <div class="card">
+      <h3 style="margin-bottom:16px">方式一：直接填漏斗数据 <span class="chip cy">推荐</span></h3>
+      <div class="lf-form">
+        <label>广告花费（元）<input type="text" id="fSpend" placeholder="1000"></label>
+        <label>曝光量<input type="text" id="fImp" placeholder="10000"></label>
+        <label>点击量<input type="text" id="fClicks" placeholder="500"></label>
+        <label>到达量（落地页/直播间）<input type="text" id="fReach" placeholder="400"></label>
+        <label>试用 / 体验量（可选）<input type="text" id="fTrials" placeholder="80"></label>
+        <label>留资 / 有效线索<input type="text" id="fLeads" placeholder="40"></label>
+        <label>成交单数<input type="text" id="fDeals" placeholder="4"></label>
+        <label>客单价（元）<input type="text" id="fPrice" placeholder="1000"></label>
+        <label>毛利率（%，可选）<input type="text" id="fGross" placeholder="60"></label>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="goBtn">开始分析</button>
+        <button class="btn ghost" id="demoBtn">填入课程案例（1000 元投放）</button>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3 style="margin-bottom:10px">方式二：粘贴后台数据 <span class="chip">支持文字报表</span></h3>
+        <p class="muted" style="font-size:13.5px;margin-top:0">把投放后台导出的文字、周报、聊天记录里的数据直接粘贴，系统自动识别"广告费 / 曝光 / 点击 / 到达 / 留资 / 成交 / 客单价 / 毛利率"。</p>
+        <textarea id="pasteBox" style="width:100%;margin-top:10px" placeholder="例：本周花费1000元，曝光10000，点击500，到达400，留资40，成交4单，客单价1000，毛利率60%"></textarea>
+        <button class="btn sm" id="pasteBtn" style="margin-top:10px">解析并分析</button>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">方式三：上传文件 / 图片</h3>
+        <div class="upload-zone" id="dropZone">
+          点击选择文件：.txt / .csv / .md / .json（文本自动解析）<br>
+          <span style="font-size:12px;color:var(--text-faint)">图片可上传预览对照，数字需手动填入上方表单</span>
+        </div>
+        <input type="file" id="fileInput" accept=".txt,.csv,.md,.json,.png,.jpg,.jpeg,.webp" style="display:none">
+        <div id="filePreview" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div id="result" style="margin-top:34px;display:none">
+      <div class="sec-head">
+        <span class="eyebrow">Analysis Result</span>
+        <h2>分析结果</h2>
+      </div>
+      <div id="metricsGrid" class="grid g4" style="gap:12px"></div>
+
+      <div class="card" style="margin-top:18px">
+        <h3 style="margin-bottom:14px">漏斗转化率</h3>
+        <div class="lf-rate" id="rateBox"></div>
+      </div>
+
+      <div class="grid g2" style="margin-top:18px">
+        <div>
+          <h3 style="margin-bottom:12px">瓶颈诊断</h3>
+          <div id="diagBox"></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px">下一步动作</h3>
+          <div class="card"><ol class="act" id="actBox" style="margin:0;padding-left:20px"></ol></div>
+          <div class="card" style="margin-top:12px;background:rgba(255,210,77,.06)">
+            <b style="color:var(--gold)">三条铁律</b>
+            <p class="muted" style="font-size:13.5px;margin:8px 0 0">① 数据量级太小不支撑优化：曝光 &lt; 1000 先放大漏斗开口；② 多环节异常时控制变量，一次只调一件事；③ CAC 低、ROAS 高都不等于赚钱，毛利率决定成败。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <div class="logo"><span class="mark">壹</span><span>壹号引擎<small>NO.1 ENGINE</small></span></div>
+      <p class="muted" style="font-size:14px;margin-top:14px">公司五大业务：精准投流 · 专业获客 · 爆火内容策划 · 用户增长 · 产品推广。</p>
+    </div>
+    <div><h5>获客工作台</h5><ul><li><a href="/kb.html">知识库</a></li><li><a href="/tools-acquire.html">指标分析</a></li><li><a href="/tools-channel.html">渠道顾问</a></li></ul></div>
+    <div><h5>业务</h5><ul><li><a href="/ads.html">精准投流</a></li><li><a href="/ip.html">IP 建立与咨询</a></li><li><a href="/topics.html">选题会</a></li></ul></div>
+    <div><h5>联系</h5><ul><li>bd@no1engine.com</li><li>工作日 10:00 - 19:00</li><li><a href="/admin.html">选题后台</a></li></ul></div>
+  </div>
+  <div class="wrap copy"><span>© 2026 壹号引擎数字营销有限公司</span><span>做第一的 IP · 做第一的投放</span></div>
+</footer>
+
+<script src="/js/analyze.js"></script>
+</body>
+</html>
