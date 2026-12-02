@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>选题会 · 选爆款也选焦点 | 壹号引擎</title>
+<meta name="description" content="壹号引擎选题会：热点势能 / 情绪共鸣 / 争议对立 / 认知反差 / 人群细分 / 场景刚需 / 变现导向 七大角度，五维打分算出爆款指数。">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/"><span class="mark">壹</span><span>壹号引擎<small>NO.1 ENGINE</small></span></a>
+    <div class="nav-links">
+      <a href="/">首页</a><a href="/ip.html">IP 建立与咨询</a><a href="/ads.html">流量投放</a>
+      <a href="/topics.html">选题会</a><a href="/cases.html">案例战绩</a><a href="/kb.html">获客工作台</a><a href="/training.html">课程体系</a><a href="/about.html">关于合作</a>
+    </div>
+    <a class="nav-cta" href="/admin.html">录入选题</a>
+    <button class="nav-toggle">菜单</button>
+  </div>
+</nav>
+
+<header class="topic-hero">
+  <div class="wrap">
+    <span class="eyebrow">站内栏目 · 每日 09:30</span>
+    <h1>选题会：<span class="grad-text">选爆款，也选焦点</span></h1>
+    <p class="lead">
+      同一个事件，从七个角度切，会切出七条完全不同的内容。
+      我们把每条选题按 <strong>传播势能 30% · 情绪强度 25% · 时效窗口 20% · 差异化 15% · 变现价值 10%</strong> 加权，
+      算出爆款指数，排序定档 —— 分数最高的进焦点位，当天必须出片。
+    </p>
+    <p class="faint">
+      说明：选题会是我们内容生产环节里的一个常设栏目，服务于 IP 建立与流量投放两条主线；
+      公司的主要业务仍是 <a href="/ip.html" style="color:var(--cyan)">IP 建立与咨询</a> 与 <a href="/ads.html" style="color:var(--cyan)">专业流量投放</a>。
+    </p>
+    <p style="margin-top:18px"><a class="btn sm" href="#multi">↓ 直接看「一题七看」：同一条选题的七个角度</a></p>
+  </div>
+</header>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div id="board" class="board"></div>
+
+    <div class="sec-head" id="multi" style="margin-top:34px">
+      <span class="eyebrow">One Topic · Seven Angles</span>
+      <h2>一题七看：同一个选题，七种打法 <span class="chip gd" id="mvCount">7 个角度</span></h2>
+      <p class="lead">
+        换一个角度，标题、钩子、脚本、结局全都不同。选一条选题，看它从七个角度分别该怎么切 ——
+        每个角度都会给出<strong>改写后的标题、3 秒钩子、脚本结构、成立理由</strong>，并按五维分数算出<strong>角度适配分</strong>，
+        分最高的那个角度，就是这条内容今天该用的主视角。
+      </p>
+    </div>
+    <div id="mvPick" class="mv-pick"></div>
+    <div id="mvSum" class="mv-sum"></div>
+    <div id="mvGrid" class="mv-grid"></div>
+
+    <div class="sec-head" id="focus">
+      <span class="eyebrow" style="color:var(--red);background:rgba(255,92,92,.1);border-color:rgba(255,92,92,.28)">Focus · 焦点位</span>
+      <h2>今天必须出片的选题</h2>
+      <p class="lead">焦点位是选题会拍板的结果：分数最高、窗口最短、资源优先。错过窗口就等于放弃整波流量。</p>
+    </div>
+    <div id="focusGrid" class="focus-grid"></div>
+
+    <div class="sec-head" style="margin-top:52px">
+      <span class="eyebrow">Filter by Angle</span>
+      <h2>七个角度，七条路</h2>
+      <p class="lead">点一个角度，看这个视角下我们攒了哪些子弹。也可以直接翻下面的全库。</p>
+    </div>
+    <div id="angleBar" class="angle-bar"></div>
+
+    <div class="filters">
+      <select id="fPlatform"><option value="">全部平台</option></select>
+      <select id="fIndustry"><option value="">全部行业</option></select>
+      <select id="fSort">
+        <option value="score">按爆款指数</option>
+        <option value="heat">按热度</option>
+        <option value="votes">按票数</option>
+        <option value="window">按窗口紧急度</option>
+        <option value="newest">按入库时间</option>
+      </select>
+      <input type="text" id="fQ" placeholder="搜索标题 / 钩子 / 标签…">
+      <button class="mini" id="fReset">重置</button>
+      <span class="faint" id="fCount" style="margin-left:auto"></span>
+    </div>
+
+    <div id="topicList" class="topic-list"></div>
+
+    <div class="sec-head" id="angles" style="margin-top:64px">
+      <span class="eyebrow">Seven Angles</span>
+      <h2>七个选题角度，各自的判断标准</h2>
+      <p class="lead">选题会上的固定提问。每条选题必须至少答得上其中一个角度的核心问题，否则当场淘汰。</p>
+    </div>
+    <div id="angleMatrix" class="matrix"></div>
+
+    <div class="card" style="margin-top:44px;padding:32px">
+      <h3 style="margin-bottom:14px">爆款指数怎么算</h3>
+      <div class="grid g2" style="gap:12px;font-size:14px">
+        <div class="muted"><b style="color:var(--cyan)">传播势能 ×30%</b>：话题自带扩散能力，是否天然引发转发与评论。</div>
+        <div class="muted"><b style="color:var(--pink)">情绪强度 ×25%</b>：能激起多强的情绪，共鸣 / 愤怒 / 治愈 / 焦虑。</div>
+        <div class="muted"><b style="color:var(--gold)">时效窗口 ×20%</b>：还有多久过期，24 小时内最高分。</div>
+        <div class="muted"><b style="color:var(--green)">差异化 ×15%</b>：同赛道有多少人在做，我们能做得有多不一样。</div>
+        <div class="muted"><b style="color:var(--violet)">变现价值 ×10%</b>：这条内容能带来多少可核算的商业结果。</div>
+        <div class="muted"><b style="color:var(--red)">焦点位</b>：指数 ≥ 84 或窗口 ≤ 24 小时，自动进入当天必出片清单。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="drawer-mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <button class="close" id="drawerClose">✕</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <div class="logo"><span class="mark">壹</span><span>壹号引擎<small>NO.1 ENGINE</small></span></div>
+      <p class="muted" style="font-size:14px;margin-top:14px">选题会是我们每天最重要的一场会。</p>
+    </div>
+    <div><h5>IP 事业群</h5><ul><li><a href="/ip.html">IP 诊断</a></li><li><a href="/ip.html">定位咨询</a></li><li><a href="/ip.html">长期顾问</a></li></ul></div>
+    <div><h5>流量事业群</h5><ul><li><a href="/ads.html">信息流投放</a></li><li><a href="/ads.html">直播投放</a></li><li><a href="/services.html">业务矩阵</a></li></ul></div>
+    <div><h5>联系</h5><ul><li>bd@no1engine.com</li><li>工作日 10:00 - 19:00</li><li><a href="/admin.html">选题后台</a></li></ul></div>
+  </div>
+  <div class="wrap copy"><span>© 2026 壹号引擎数字营销有限公司</span><span>做第一的 IP · 做第一的投放</span></div>
+</footer>
+
+<script src="/js/app.js"></script>
+<script src="/js/topics.js"></script>
+</body>
+</html>
