@@ -1,0 +1,16 @@
+# 机密与凭证（绝不入库）
+.env
+*.key
+
+# 创意素材：生成类视频/音频体积大且可再生，不入库
+creative/
+
+# 工具与运行时缓存
+.playwright-cli/
+node_modules/
+scripts/data/
+*.log
+
+# 系统文件
+Thumbs.db
+.DS_Store
