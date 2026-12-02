@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>选题后台 | 壹号引擎</title>
+<meta name="description" content="壹号引擎选题库管理后台：录入、编辑、定档选题。">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/"><span class="mark">壹</span><span>壹号引擎<small>NO.1 ENGINE</small></span></a>
+    <div class="nav-links">
+      <a href="/">首页</a><a href="/ip.html">IP 建立与咨询</a><a href="/ads.html">流量投放</a>
+      <a href="/topics.html">选题会</a><a href="/cases.html">案例战绩</a><a href="/kb.html">获客工作台</a><a href="/training.html">课程体系</a><a href="/about.html">关于合作</a>
+    </div>
+    <a class="nav-cta" href="/topics.html">回选题会栏目</a>
+    <button class="nav-toggle">菜单</button>
+  </div>
+</nav>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow">Admin</span>
+    <h1>选题库后台</h1>
+    <p class="lead">录入新选题、调整打分、定档焦点位。改动会实时写回 data/topics.json。</p>
+
+    <div class="card" id="loginBox" style="max-width:420px;margin:30px 0">
+      <h3>登录</h3>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div>
+          <label>后台密码</label>
+          <input type="password" id="pwd" placeholder="默认 growth888">
+        </div>
+        <div><button class="btn" id="btnLogin">登录</button></div>
+      </div>
+      <p class="faint" style="margin-top:14px">提示：可通过环境变量 ADMIN_PASSWORD 修改。</p>
+    </div>
+
+    <div id="panel" style="display:none">
+      <div class="card" style="margin-bottom:24px">
+        <h3 id="formTitle">新增选题</h3>
+        <div class="form-grid">
+          <div class="full">
+            <label>选题标题 *</label>
+            <input type="text" id="fTitle" placeholder="一句话说清这条内容讲什么">
+          </div>
+          <div>
+            <label>选题角度 *</label>
+            <select id="fAngle"></select>
+          </div>
+          <div>
+            <label>平台</label>
+            <select id="fPlatform">
+              <option>抖音</option><option>小红书</option><option>视频号</option><option>知乎</option>
+              <option>B站</option><option>快手</option><option>公众号</option>
+            </select>
+          </div>
+          <div>
+            <label>行业</label>
+            <select id="fIndustry">
+              <option>美妆个护</option><option>食品饮料</option><option>3C数码</option><option>母婴亲子</option>
+              <option>家居家装</option><option>本地生活</option><option>知识付费</option><option>服饰穿搭</option>
+              <option>汽车</option><option>大健康</option>
+            </select>
+          </div>
+          <div>
+            <label>时效窗口</label>
+            <select id="fWindow">
+              <option value="24 小时">24 小时</option>
+              <option value="48 小时">48 小时</option>
+              <option value="72 小时">72 小时</option>
+              <option value="7 天">7 天</option>
+              <option value="30 天">30 天</option>
+              <option value="常青">常青</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>3 秒钩子</label>
+            <input type="text" id="fHook" placeholder="开场第一句话，决定完播率">
+          </div>
+          <div class="full">
+            <label>脚本结构（每行一条）</label>
+            <textarea id="fOutline" placeholder="0-3s：…&#10;3-15s：…"></textarea>
+          </div>
+          <div class="full">
+            <label>标签（逗号分隔）</label>
+            <input type="text" id="fTags" placeholder="换季, 健康科普, 清单体">
+          </div>
+          <div><label>热度 0-100</label><input type="text" id="fHeat" value="75"></div>
+          <div>
+            <label>竞争度</label>
+            <select id="fComp"><option value="low">低（蓝海）</option><option value="mid" selected>中</option><option value="high">高（红海）</option></select>
+          </div>
+          <div><label>传播势能 30%</label><input type="text" id="sSpread" value="75"></div>
+          <div><label>情绪强度 25%</label><input type="text" id="sEmotion" value="75"></div>
+          <div><label>时效窗口 20%</label><input type="text" id="sTiming" value="70"></div>
+          <div><label>差异化 15%</label><input type="text" id="sDiff" value="75"></div>
+          <div><label>变现价值 10%</label><input type="text" id="sMoney" value="70"></div>
+          <div><label>负责人</label><input type="text" id="fOwner" placeholder="王策"></div>
+          <div><label>截止日期</label><input type="text" id="fDeadline" placeholder="2026-09-30"></div>
+          <div>
+            <label>状态</label>
+            <select id="fStatus">
+              <option value="pending">待过会</option><option value="approved">已过会</option>
+              <option value="production">制作中</option><option value="published">已发布</option>
+              <option value="dropped">已淘汰</option>
+            </select>
+          </div>
+          <div class="full" style="display:flex;align-items:center;gap:10px">
+            <input type="checkbox" id="fFocus" style="width:auto">
+            <label for="fFocus" style="margin:0;font-size:14px;color:var(--text)">设为焦点位（当天必出片）</label>
+          </div>
+          <div class="full">
+            <label>选题会备注</label>
+            <textarea id="fNote" placeholder="为什么选它、有什么风险、资源需求…"></textarea>
+          </div>
+          <div class="full" style="display:flex;gap:10px">
+            <button class="btn" id="btnSave">保存选题</button>
+            <button class="btn ghost" id="btnCancel">清空表单</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+          <h3 style="margin:0">选题库 <span class="faint" id="tCount"></span></h3>
+          <div style="display:flex;gap:8px">
+            <select id="fFilterAngle"><option value="">全部角度</option></select>
+            <button class="mini" id="btnReload">刷新</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="table">
+            <thead>
+              <tr><th>选题</th><th>角度</th><th>平台/行业</th><th>指数</th><th>票数</th><th>状态</th><th>操作</th></tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap copy"><span>© 2026 壹号引擎数字营销有限公司</span><span>选题会后台</span></div>
+</footer>
+
+<script src="/js/app.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
