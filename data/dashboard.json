@@ -1,0 +1,79 @@
+{
+  "updatedAt": "2026-09-26T04:38:18.883Z",
+  "ads": {
+    "date": "2026-09-26",
+    "accounts": 42,
+    "runningPlans": 128,
+    "spendToday": 186400,
+    "roi": 3.6,
+    "cpa": 38.5,
+    "gpm": 2680,
+    "channels": [
+      {
+        "name": "巨量千川",
+        "share": 34,
+        "roi": 4.1,
+        "note": "短视频 + 直播双场景"
+      },
+      {
+        "name": "腾讯广告",
+        "share": 20,
+        "roi": 3.4,
+        "note": "视频号与私域承接"
+      },
+      {
+        "name": "小红书聚光",
+        "share": 16,
+        "roi": 3.2,
+        "note": "种草与搜索收口"
+      },
+      {
+        "name": "磁力引擎",
+        "share": 10,
+        "roi": 3,
+        "note": "下沉市场主力"
+      },
+      {
+        "name": "知乎（知+ / 芝士）",
+        "share": 11,
+        "roi": 2.9,
+        "note": "长尾流量 + 平台分成"
+      },
+      {
+        "name": "达人分销",
+        "share": 9,
+        "roi": 4.6,
+        "note": "星图 / 蒲公英分发"
+      }
+    ],
+    "topCreatives": [
+      {
+        "name": "反常识家务 · 15s 版",
+        "roi": 5.4,
+        "spend": 26300
+      },
+      {
+        "name": "油皮学生党 · 清单体",
+        "roi": 4.8,
+        "spend": 19800
+      },
+      {
+        "name": "新手爸爸 · 跟拍版",
+        "roi": 4.5,
+        "spend": 17200
+      }
+    ]
+  },
+  "ip": {
+    "accounts": 320,
+    "consultingClients": 86,
+    "avgQuarterFans": "18.6 万",
+    "renewalRate": "92%",
+    "deliverables": [
+      "IP 诊断报告",
+      "定位与人设手册",
+      "内容日历",
+      "季度复盘会"
+    ]
+  }
+}
