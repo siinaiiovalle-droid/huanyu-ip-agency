@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>获客渠道顾问 · 需求变打法 | 壹号引擎</title>
+<meta name="description" content="输入产品与获客需求，按「先看人→再看方式→最后看平台」输出渠道组合、详细打法、验证目标与 100 个潜在客户寻找计划。">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  .ch-form { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .ch-form .full { grid-column:1/-1; }
+  .ch-form label { display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--text-dim); }
+  .ch-form input, .ch-form select { width:100%; min-width:0; }
+  .checks { display:flex; gap:8px; flex-wrap:wrap; }
+  .checks label { flex-direction:row; align-items:center; gap:6px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; cursor:pointer; font-size:13px; color:var(--text-dim); }
+  .checks input { accent-color:#4dd4ff; }
+  .checks label:has(input:checked) { border-color:rgba(77,212,255,.5); color:var(--text); background:rgba(77,212,255,.1); }
+  .ch-card { position:relative; padding:22px; border-radius:var(--radius); border:1px solid var(--line); background:var(--panel); margin-bottom:14px; }
+  .ch-card.top { border-color:rgba(255,210,77,.4); background:linear-gradient(160deg, rgba(255,210,77,.09), rgba(255,255,255,.02) 60%); }
+  .ch-score { position:absolute; top:18px; right:20px; font-size:22px; font-weight:800; color:var(--gold); }
+  .ch-card h4 { margin:0 0 4px; font-size:16.5px; }
+  .ch-meta { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px; }
+  .ch-how { margin:0; padding-left:20px; font-size:13.5px; color:var(--text-dim); }
+  .ch-how li { margin-bottom:6px; }
+  .alloc { display:grid; grid-template-columns:1.2fr 70px 2fr; gap:8px; align-items:center; font-size:13.5px; padding:9px 12px; border-bottom:1px solid var(--line); }
+  .alloc b { font-size:16px; color:var(--cyan); }
+  .prompt-box { background:rgba(124,140,255,.1); border:1px solid rgba(124,140,255,.3); border-radius:var(--radius); padding:16px; font-size:13.5px; line-height:1.7; }
+  @media (max-width:800px){ .ch-form { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/"><span class="mark">壹</span><span>壹号引擎<small>NO.1 ENGINE</small></span></a>
+    <div class="nav-links">
+      <a href="/">首页</a><a href="/ip.html">IP 建立与咨询</a><a href="/ads.html">流量投放</a>
+      <a href="/topics.html">选题会</a><a href="/cases.html">案例战绩</a><a href="/kb.html">获客工作台</a><a href="/training.html">课程体系</a><a href="/about.html">关于合作</a>
+    </div>
+    <a class="nav-cta" href="/tools-acquire.html">指标分析</a>
+    <button class="nav-toggle">菜单</button>
+  </div>
+</nav>
+
+<header class="topic-hero">
+  <div class="wrap">
+    <span class="eyebrow">专业获客 · 工具二</span>
+    <h1>获客渠道顾问：<span class="grad-text">需求变打法</span></h1>
+    <p class="lead">
+      输入你的产品与获客需求，按<strong>「先看人 → 再看方式 → 最后看平台」</strong>的顺序输出：
+      渠道推荐与详细打法、承接动作、验证目标（10 沟通 3 试用）、100 个潜在客户的寻找计划，以及可直接复制的 AI 调研提示词。
+    </p>
+    <p style="margin-top:14px"><a class="btn sm ghost" href="/kb.html">← 返回获客工作台</a></p>
+  </div>
+</header>
+
+<section class="sec" style="padding-top:26px">
+  <div class="wrap">
+
+    <div class="card">
+      <h3 style="margin-bottom:16px">第一步：描述你的获客需求</h3>
+      <div class="ch-form">
+        <label class="full">产品 / 服务是什么（一句话讲清卖点）<input type="text" id="qProduct" placeholder="例：AI 直播切片工具，帮知识主播自动把直播切成短视频"></label>
+        <label>行业 / 客户所在领域<input type="text" id="qIndustry" placeholder="例：知识博主 / 制造业 / 本地实体门店"></label>
+        <label>客户类型
+          <select id="qType">
+            <option value="">不确定</option>
+            <option value="b">B 端（企业/团队，决策链长）</option>
+            <option value="c">C 端（个人，自己付钱）</option>
+          </select>
+        </label>
+        <label>目标客户现在处于什么状态（最重要的一个问题）
+          <select id="qState">
+            <option value="expressed">已公开表达需求（发求助帖/吐槽）</option>
+            <option value="searching">在主动找答案（会搜关键词）</option>
+            <option value="pained" selected>有问题但不知道解决方案</option>
+            <option value="locked">集中在某些机构或达人手中</option>
+            <option value="validated">已有初步转化证据，想放大</option>
+          </select>
+        </label>
+        <label>预算水平
+          <select id="qBudget">
+            <option value="zero">零预算（只有时间）</option>
+            <option value="small" selected>小额（1000 元内可试错）</option>
+            <option value="mid">中等（1 万级）</option>
+            <option value="big">较大（可上信息流）</option>
+          </select>
+        </label>
+        <label>客户决策周期
+          <select id="qDecision">
+            <option value="short">短（当天决定）</option>
+            <option value="mid" selected>中（1-2 周）</option>
+            <option value="long">长（1 月以上，强信任）</option>
+          </select>
+        </label>
+        <label class="full">你手上有什么资源（多选）
+          <div class="checks" style="margin-top:4px">
+            <label><input type="checkbox" id="rNetwork"> 行业人脉 / 前同事前合作方</label>
+            <label><input type="checkbox" id="rContent"> 能做内容 / 愿意出镜</label>
+            <label><input type="checkbox" id="rNoface"> 不想露脸</label>
+          </div>
+        </label>
+      </div>
+      <div style="margin-top:16px"><button class="btn" id="goBtn">生成渠道方案</button></div>
+    </div>
+
+    <div id="result" style="margin-top:34px;display:none">
+      <div class="sec-head">
+        <span class="eyebrow">Channel Plan</span>
+        <h2>你的获客打法</h2>
+        <p class="lead" id="pLead"></p>
+      </div>
+
+      <div class="grid g4" style="gap:12px;margin-bottom:18px" id="principleBox"></div>
+
+      <h3>推荐渠道（按适配度排序）</h3>
+      <div id="chTop"></div>
+
+      <div class="grid g2" style="margin-top:20px">
+        <div>
+          <h3 style="margin-bottom:12px">100 个潜在客户寻找计划</h3>
+          <div class="card" style="padding:8px 16px" id="allocBox"></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px">内容策略（三类内容分工）</h3>
+          <div id="ctBox"></div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:20px">
+        <div class="card">
+          <h3 style="margin-bottom:10px">选渠道先回答四个问题</h3>
+          <ol id="fourQ" style="margin:0;padding-left:20px;font-size:14px"></ol>
+          <p class="muted" style="font-size:13px;margin:12px 0 0">人群匹配不过关就不用往下答：回去换产品、换功能，或换你实现的价值。</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px">购买画像六维度（动手前先填）</h3>
+          <div id="dimsBox" class="checks"></div>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:34px">
+        <span class="eyebrow">AI Research</span>
+        <h3 style="margin:0">复制这段提示词，去做 100 个客户的深度调研</h3>
+      </div>
+      <div class="prompt-box" id="aiPrompt"></div>
+      <p class="muted" style="font-size:13px;margin-top:10px">反向约束已内置：「不要编造客户名单或市场数据」。给 AI 的信息越多、目标越聚焦，回答才越有价值；拿到答案后逐条质疑，再进入验证。</p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <div class="logo"><span class="mark">壹</span><span>壹号引擎<small>NO.1 ENGINE</small></span></div>
+      <p class="muted" style="font-size:14px;margin-top:14px">公司五大业务：精准投流 · 专业获客 · 爆火内容策划 · 用户增长 · 产品推广。</p>
+    </div>
+    <div><h5>获客工作台</h5><ul><li><a href="/kb.html">知识库</a></li><li><a href="/tools-acquire.html">指标分析</a></li><li><a href="/tools-channel.html">渠道顾问</a></li></ul></div>
+    <div><h5>业务</h5><ul><li><a href="/ads.html">精准投流</a></li><li><a href="/ip.html">IP 建立与咨询</a></li><li><a href="/topics.html">选题会</a></li></ul></div>
+    <div><h5>联系</h5><ul><li>bd@no1engine.com</li><li>工作日 10:00 - 19:00</li><li><a href="/admin.html">选题后台</a></li></ul></div>
+  </div>
+  <div class="wrap copy"><span>© 2026 壹号引擎数字营销有限公司</span><span>做第一的 IP · 做第一的投放</span></div>
+</footer>
+
+<script src="/js/channel.js"></script>
+</body>
+</html>
