@@ -32,7 +32,8 @@
     const u = new URL(url, location.href);
     const p = u.pathname;
     const V = window.VIEWS_STATIC || {};
-    const withViews = (t) => t ? Object.assign({}, t, { angleViews: (V[t.id] || {}).views || [] }) : t;
+    // 注意：topic.views 原本是播放量（数字），renderMv 需要的是七角度数组，这里覆盖为 views 数组
+    const withViews = (t) => t ? Object.assign({}, t, { angleViews: (V[t.id] || {}).views || [], views: (V[t.id] || {}).views || [] }) : t;
     const sorted = (K.topics || []).slice().sort((a, b) => b.score - a.score);
     if (p === '/api/dashboard') {
       return { updatedAt: '静态版', ads: K.dashboard && K.dashboard.ads, ip: K.dashboard && K.dashboard.ip,
