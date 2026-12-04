@@ -45,6 +45,7 @@
   function render(j) {
     $('pLead').innerHTML = '针对「<b style="color:var(--cyan)">' + esc(j.product) + '</b>」：客户状态是「<b style="color:var(--gold)">' + esc(j.needState.label) + '</b>」—— ' + esc(j.needState.why) + '。';
     renderAudience(j.audience || {});
+    renderJieliu(j.lesson3 || {});
 
     $('principleBox').innerHTML = [
       ['决策原则', j.principle],
@@ -93,5 +94,17 @@
     $('fiveSteps').innerHTML = (a.FIVE_STEPS || []).map((s) => `<li><b>${esc(s.name)}</b>：${esc(s.desc)}</li>`).join('');
     $('researchSteps').innerHTML = (a.RESEARCH || []).map((s) => `<li><b>${esc(s.name)}</b>：${esc(s.how)}</li>`).join('');
     $('sixElements').innerHTML = (a.SIX_ELEMENTS || []).map((d) => line(d.name, d.q)).join('');
+  }
+
+  /** 第 3 课：获客截流速查 */
+  function renderJieliu(j) {
+    const mini = (name, extra) => `<div style="padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--text-dim)"><b style="color:var(--cyan)">${esc(name)}</b>${extra ? '<br>' + esc(extra) : ''}</div>`;
+    $('l3LadderMini').innerHTML = (j.LADDER || []).map((s) =>
+      `<div style="padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--text-dim)"><b style="color:${s.level >= 4 ? 'var(--gold)' : 'var(--cyan)'}">${s.level} · ${esc(s.name)}</b> ${esc(s.action)}</div>`).join('');
+    $('l3SignalsMini').innerHTML = (j.SIGNALS || []).map((s) => mini(s.name + '（' + s.depth + '）', s.ex)).join('');
+    $('l3StepsMini').innerHTML = (j.THREE_STEPS || []).map((s) => `<li><b>${esc(s.name)}</b></li>`).join('');
+    $('l3ChannelsMini').innerHTML = (j.CHANNELS5 || []).map((c) => mini(c.name, c.fit)).join('');
+    $('l3HookMini').innerHTML = (j.HOOK3 || []).map((h, i) => (i + 1) + '. ' + esc(h)).join('<br>') +
+      '<br><b style="color:var(--gold)">价格梯度：</b>' + (j.PRICE_LADDER || []).map((p) => esc(p.price)).join(' → ');
   }
 })();
