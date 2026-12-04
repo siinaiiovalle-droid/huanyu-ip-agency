@@ -90,6 +90,7 @@ async function send(p, method, body, headers) {
   const L3 = kb.body.lesson3 || {};
   ok('第 3 课截流框架齐全', L3.LADDER && L3.LADDER.length === 5 && L3.SIGNALS.length === 6 && L3.THREE_STEPS.length === 3 && L3.CHANNELS5.length === 5 && L3.KEYWORDS5.length === 5);
   ok('第 3 课钩子三标准与价格梯度完整', L3.HOOK3 && L3.HOOK3.length === 3 && L3.PRICE_LADDER.length === 4);
+  ok('第 3 课总纲：从流量思维转向需求思维', /需求思维/.test(L3.summary || '') && (L3.reminders || []).length === 4);
 
   const badAn = await send('/api/lead/analyze', 'POST', {});
   ok('指标分析缺参数返回 400', badAn.status === 400);
