@@ -44,6 +44,7 @@
 
   function render(j) {
     $('pLead').innerHTML = '针对「<b style="color:var(--cyan)">' + esc(j.product) + '</b>」：客户状态是「<b style="color:var(--gold)">' + esc(j.needState.label) + '</b>」—— ' + esc(j.needState.why) + '。';
+    renderAudience(j.audience || {});
 
     $('principleBox').innerHTML = [
       ['决策原则', j.principle],
@@ -81,5 +82,16 @@
     $('dimsBox').innerHTML = j.profileDims.map((d) =>
       '<label style="cursor:default;border-style:solid">' + esc(d) + '</label>').join('');
     $('aiPrompt').textContent = j.aiPrompt;
+  }
+
+  /** 第 2 课：人群拆解工作台 */
+  function renderAudience(a) {
+    const line = (name, q, veto) => `<div style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--text-dim)">
+      <b style="color:${veto ? 'var(--gold)' : 'var(--cyan)'}">${esc(name)}</b>${veto ? ' <span class="chip gd" style="font-size:10px;padding:1px 6px">一票否决</span>' : ''}<br>${esc(q)}</div>`;
+    $('sevenDims').innerHTML = (a.SEVEN_DIMS || []).map((d) => line(d.name, d.q)).join('');
+    $('sixScores').innerHTML = (a.SIX_SCORES || []).map((d) => line(d.name, d.q, (a.VETO || []).includes(d.name))).join('');
+    $('fiveSteps').innerHTML = (a.FIVE_STEPS || []).map((s) => `<li><b>${esc(s.name)}</b>：${esc(s.desc)}</li>`).join('');
+    $('researchSteps').innerHTML = (a.RESEARCH || []).map((s) => `<li><b>${esc(s.name)}</b>：${esc(s.how)}</li>`).join('');
+    $('sixElements').innerHTML = (a.SIX_ELEMENTS || []).map((d) => line(d.name, d.q)).join('');
   }
 })();
