@@ -434,7 +434,8 @@ const api = {
       allocation: KB.ALLOCATION,
       firstChannel: KB.FIRST_CHANNEL,
       cases: KB.CASES,
-      contentTypes: KB.CONTENT_TYPES
+      contentTypes: KB.CONTENT_TYPES,
+      lesson2: KB.L2
     });
   },
 
@@ -522,6 +523,7 @@ const api = {
       contentPlan: KB.CONTENT_TYPES,
       allocation: KB.ALLOCATION,
       profileDims: KB.PROFILE_DIMS,
+      audience: KB.L2,
       aiPrompt: KB.FIRST_CHANNEL.aiPrompt.replace('___', String(data.product).slice(0, 60)),
       reminders: [
         '获客动作四步必到转化：触达 → 沟通 → 试用 → 转化',
