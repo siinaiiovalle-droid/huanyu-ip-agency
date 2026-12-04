@@ -144,6 +144,7 @@
       contentPlan: KB.contentTypes || [], allocation: KB.allocation || [],
       profileDims: KB.profileDims || [],
       audience: KB.lesson2 || null,
+      lesson3: KB.lesson3 || null,
       aiPrompt: ((KB.firstChannel || {}).aiPrompt || '').replace('___', String(data.product).slice(0, 60)),
       reminders: ['获客动作四步必到转化：触达 → 沟通 → 试用 → 转化', '投流是最后一步：小额验证跑通后才放大']
     };
