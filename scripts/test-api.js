@@ -87,6 +87,9 @@ async function send(p, method, body, headers) {
   const L2 = kb.body.lesson2 || {};
   ok('第 2 课七维/六维/五步/调研数据齐全', L2.SEVEN_DIMS && L2.SEVEN_DIMS.length === 7 && L2.SIX_SCORES.length === 6 && L2.FIVE_STEPS.length === 5 && L2.RESEARCH.length === 4);
   ok('第 2 课一票否决项正确', L2.VETO && L2.VETO.includes('AI 接受程度') && L2.VETO.includes('替代方案'));
+  const L3 = kb.body.lesson3 || {};
+  ok('第 3 课截流框架齐全', L3.LADDER && L3.LADDER.length === 5 && L3.SIGNALS.length === 6 && L3.THREE_STEPS.length === 3 && L3.CHANNELS5.length === 5 && L3.KEYWORDS5.length === 5);
+  ok('第 3 课钩子三标准与价格梯度完整', L3.HOOK3 && L3.HOOK3.length === 3 && L3.PRICE_LADDER.length === 4);
 
   const badAn = await send('/api/lead/analyze', 'POST', {});
   ok('指标分析缺参数返回 400', badAn.status === 400);
