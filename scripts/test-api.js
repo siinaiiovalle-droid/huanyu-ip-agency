@@ -84,6 +84,9 @@ async function send(p, method, body, headers) {
   const kb = await get('/api/kb/overview');
   ok('GET /api/kb/overview 返回结构化知识库', kb.status === 200 && kb.body.metrics.length >= 8 && kb.body.ways.length === 6 && kb.body.channels.length >= 6);
   ok('知识库含诊断规则与画像维度', kb.body.profileDims.length === 6 && kb.body.allocation.length === 5);
+  const L2 = kb.body.lesson2 || {};
+  ok('第 2 课七维/六维/五步/调研数据齐全', L2.SEVEN_DIMS && L2.SEVEN_DIMS.length === 7 && L2.SIX_SCORES.length === 6 && L2.FIVE_STEPS.length === 5 && L2.RESEARCH.length === 4);
+  ok('第 2 课一票否决项正确', L2.VETO && L2.VETO.includes('AI 接受程度') && L2.VETO.includes('替代方案'));
 
   const badAn = await send('/api/lead/analyze', 'POST', {});
   ok('指标分析缺参数返回 400', badAn.status === 400);
