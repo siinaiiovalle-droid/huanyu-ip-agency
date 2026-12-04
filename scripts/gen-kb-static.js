@@ -18,7 +18,7 @@ const DATA = {
   version: '第 1 课 · 2026-12-01',
   metrics: KB.METRICS, ways: KB.WAYS, needState: KB.NEED_STATE, channels: KB.CHANNELS,
   profileDims: KB.PROFILE_DIMS, allocation: KB.ALLOCATION, firstChannel: KB.FIRST_CHANNEL,
-  cases: KB.CASES, contentTypes: KB.CONTENT_TYPES, lesson2: KB.L2,
+  cases: KB.CASES, contentTypes: KB.CONTENT_TYPES, lesson2: KB.L2, lesson3: KB.L3,
   casesList: readJson('cases.json', []),
   topics: readJson('topics.json', []),
   dashboard: readJson('dashboard.json', { ads: null, ip: null })
