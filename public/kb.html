@@ -131,6 +131,12 @@
       <span class="eyebrow">第 3 课 · 2026-12-04 · 第 45 节</span>
       <h2>获客截流——0 粉丝怎么找到第一批客户</h2>
       <p class="lead">第一批客户不是被吸引来的，是找来的。一人公司缺的不是流量，而是需求验证——不需要 1 万个人看到，找对十几二十个人就能验证完。截流不是抢客户，而是识别已经发生的需求。</p>
+      <div class="card" style="margin-top:14px;border-color:rgba(255,210,77,.4);background:rgba(255,210,77,.06)">
+        <b style="color:var(--gold)">全课总纲：从流量思维转向需求思维</b>
+        <p class="muted" id="l3Summary" style="font-size:13.5px;margin:6px 0 0;line-height:1.8"></p>
+        <p class="muted" id="l3Core" style="font-size:13.5px;margin:8px 0 0;color:var(--cyan)"></p>
+        <ul id="l3Reminders" style="margin:8px 0 0;padding-left:20px;font-size:13px;color:var(--text-dim);line-height:1.8"></ul>
+      </div>
     </div>
     <div class="grid g2">
       <div class="card">
@@ -284,6 +290,9 @@
 
     // 第 3 课：获客截流
     const L3 = k.lesson3 || {};
+    document.getElementById('l3Summary').textContent = L3.summary || '';
+    document.getElementById('l3Core').textContent = '核心动作：' + (L3.coreAction || '');
+    document.getElementById('l3Reminders').innerHTML = (L3.reminders || []).map((r) => '<li>' + esc(r) + '</li>').join('');
     document.getElementById('l3Ladder').innerHTML = (L3.LADDER || []).map((s) =>
       '<div style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--text-dim)"><b style="color:' + (s.level >= 4 ? 'var(--gold)' : 'var(--cyan)') + '">' + s.level + ' · ' + esc(s.name) + '</b> ' + esc(s.signal) + '<br><span class="faint">' + esc(s.action) + '</span></div>').join('');
     document.getElementById('l3Signals').innerHTML = (L3.SIGNALS || []).map((s) =>
