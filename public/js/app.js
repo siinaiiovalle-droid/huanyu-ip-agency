@@ -11,13 +11,85 @@
 
   /* ---------- 请求 ---------- */
   async function api(url, opts) {
-    const res = await fetch(url, opts);
-    if (!res.ok) {
-      let msg = '请求失败 ' + res.status;
-      try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (e) { /* ignore */ }
-      throw new Error(msg);
+    try {
+      const res = await fetch(url, opts);
+      if (!res.ok) {
+        let msg = '请求失败 ' + res.status;
+        try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (e) { /* ignore */ }
+        throw new Error(msg);
+      }
+      return res.json();
+    } catch (err) {
+      const data = staticFallback(url, opts);
+      if (data) return data; // GitHub Pages 无后端：静态数据兜底
+      throw err;
     }
-    return res.json();
+  }
+  /** Pages 静态版：只处理 GET 读取类接口；写入类操作仍会抛错 */
+  function staticFallback(url, opts) {
+    const K = window.KB_STATIC;
+    if (!K || (opts && opts.method && opts.method !== 'GET')) return null;
+    const u = new URL(url, location.href);
+    const p = u.pathname;
+    const V = window.VIEWS_STATIC || {};
+    // 注意：topic.views 原本是播放量（数字），renderMv 需要的是七角度数组，这里覆盖为 views 数组
+    const withViews = (t) => t ? Object.assign({}, t, { angleViews: (V[t.id] || {}).views || [], views: (V[t.id] || {}).views || [] }) : t;
+    const sorted = (K.topics || []).slice().sort((a, b) => b.score - a.score);
+    if (p === '/api/dashboard') {
+      return { updatedAt: '静态版', ads: K.dashboard && K.dashboard.ads, ip: K.dashboard && K.dashboard.ip,
+        topics: { total: K.topics.length, focus: K.topics.filter((t) => t.focus).length,
+          approved: K.topics.filter((t) => t.status !== 'pending' && t.status !== 'dropped').length } };
+    }
+    if (p === '/api/cases') {
+      const industry = u.searchParams.get('industry') || '';
+      const list = industry ? (K.casesList || []).filter((c) => c.industry === industry) : (K.casesList || []);
+      return { total: list.length, cases: list };
+    }
+    if (p === '/api/angles') {
+      return { angles: Object.keys(ANGLE_META).map((k) => ({ key: k, name: ANGLE_META[k].name, icon: ANGLE_META[k].icon, color: ANGLE_META[k].color })), weights: {} };
+    }
+    if (p === '/api/topics/board') {
+      const byAngle = Object.keys(ANGLE_META).map((a) => {
+        const arr = sorted.filter((t) => t.angle === a);
+        return { angle: a, name: ANGLE_META[a].name, icon: ANGLE_META[a].icon, color: ANGLE_META[a].color,
+          count: arr.length, avgScore: arr.length ? Math.round(arr.reduce((s, t) => s + t.score, 0) / arr.length * 10) / 10 : 0,
+          top: arr[0] || null };
+      });
+      return { updatedAt: '静态版', spotlight: withViews(sorted.find((t) => t.focus) || sorted[0] || null),
+        stats: { total: sorted.length, focus: sorted.filter((t) => t.focus).length,
+          approved: sorted.filter((t) => t.status !== 'pending' && t.status !== 'dropped').length,
+          avgScore: sorted.length ? Math.round(sorted.reduce((s, t) => s + t.score, 0) / sorted.length * 10) / 10 : 0,
+          totalVotes: sorted.reduce((s, t) => s + (t.votes || 0), 0),
+          hot24h: sorted.filter((t) => (t.windowHours || 0) <= 24).length },
+        focus: sorted.filter((t) => t.focus).slice(0, 6), hot: sorted.slice(0, 12), byAngle };
+    }
+    if (p === '/api/topics') {
+      let list = sorted;
+      const q = u.searchParams.get('q') || '';
+      const angle = u.searchParams.get('angle') || '';
+      const platform = u.searchParams.get('platform') || '';
+      const industry = u.searchParams.get('industry') || '';
+      const status = u.searchParams.get('status') || '';
+      if (angle) list = list.filter((t) => t.angle === angle);
+      if (platform) list = list.filter((t) => t.platform === platform);
+      if (industry) list = list.filter((t) => t.industry === industry);
+      if (status) list = list.filter((t) => t.status === status);
+      if (u.searchParams.get('focus') === '1') list = list.filter((t) => t.focus);
+      if (q) list = list.filter((t) => [t.title, t.hook, t.industry, (t.tags || []).join(' ')].join(' ').toLowerCase().includes(q.toLowerCase()));
+      return { total: list.length, sort: 'score', topics: list.slice(0, Number(u.searchParams.get('limit')) || 200) };
+    }
+    const views = p.match(/^\/api\/topics\/([^/]+)\/views$/);
+    if (views) {
+      const id = decodeURIComponent(views[1]);
+      const t = (K.topics || []).find((x) => x.id === id);
+      return (V[id] || (t ? { id, title: t.title, angle: t.angle, score: t.score, platform: t.platform, industry: t.industry, focus: t.focus, views: [] } : null));
+    }
+    const detail = p.match(/^\/api\/topics\/([^/]+)$/);
+    if (detail) {
+      const t = (K.topics || []).find((x) => x.id === decodeURIComponent(detail[1]));
+      return t ? withViews(t) : null;
+    }
+    return null;
   }
   async function post(url, body) {
     return api(url, {
