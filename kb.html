@@ -46,6 +46,7 @@
     <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn sm" href="#lesson1">第 1 课 · 流量与获客基础</a>
       <a class="btn sm" href="#lesson2">第 2 课 · 怎么把"目标客户"变成平台能找到的人</a>
+      <a class="btn sm" href="#lesson3">第 3 课 · 获客截流——0粉丝怎么找到第一批客户</a>
       <a class="btn sm ghost" href="training.html">全部课程 →</a>
     </p>
   </div>
@@ -123,6 +124,49 @@
         <h3 style="margin-bottom:10px">调研漏斗：公开需求 → 竞品 → 问卷 → 访谈</h3>
         <ol id="l2Research" style="margin:0;padding-left:20px;font-size:13.5px;line-height:1.9"></ol>
         <p class="muted" style="font-size:12.5px;margin:10px 0 0">只看竞品一点就看差评——吐槽才是差异化机会；问卷别问"你会不会买"；访谈千万别太早介绍产品。</p>
+      </div>
+    </div>
+
+    <div class="sec-head" id="lesson3" style="margin-top:44px">
+      <span class="eyebrow">第 3 课 · 2026-12-04 · 第 45 节</span>
+      <h2>获客截流——0 粉丝怎么找到第一批客户</h2>
+      <p class="lead">第一批客户不是被吸引来的，是找来的。一人公司缺的不是流量，而是需求验证——不需要 1 万个人看到，找对十几二十个人就能验证完。截流不是抢客户，而是识别已经发生的需求。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="margin-bottom:10px">五级需求阶梯 <span class="chip cy">从泛兴趣到愿付费</span></h3>
+        <div id="l3Ladder" style="display:grid;gap:6px"></div>
+        <p class="muted" style="font-size:12.5px;margin:10px 0 0"><b style="color:var(--gold)">有痛点 ≠ 有购买意愿。</b> 第 4–5 层是重点目标，第 3 层开始值得互动；不具体的问题不值得解决，也无法解决。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">六种需求信号 <span class="chip gd">评论区是需求邀请函</span></h3>
+        <div id="l3Signals" style="display:grid;gap:6px"></div>
+        <p class="muted" style="font-size:12.5px;margin:10px 0 0">信号强度：愿意付费 &gt; 找工具 &gt; 找方法 &gt; 有明确问题 &gt; 泛兴趣。</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h3 style="margin-bottom:10px">购买时刻 = 痛点 + 触发事件 + 时间压力</h3>
+        <div id="l3Moments" style="font-size:13px;line-height:1.9;color:var(--text-dim)"></div>
+        <p class="muted" style="font-size:12.5px;margin:10px 0 0"><b style="color:var(--gold)">痛点决定谁可能买，触发点决定谁现在会买。</b> 越有时间压力的产品越适合截流。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">截流三步 + 五类渠道 + 四类场景</h3>
+        <ol id="l3Steps" style="margin:0 0 10px;padding-left:20px;font-size:13px;color:var(--text-dim);line-height:1.8"></ol>
+        <div id="l3Channels" style="display:grid;gap:5px"></div>
+        <p class="muted" style="font-size:12.5px;margin:10px 0 0">场景：问题场 / 交易场 / 竞品场 / 工作流场——"去哪儿找"本质是找用户在哪暴露问题。</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h3 style="margin-bottom:10px">好钩子三标准 + 价格梯度</h3>
+        <ol id="l3Hook3" style="margin:0 0 10px;padding-left:20px;font-size:13px;color:var(--text-dim);line-height:1.8"></ol>
+        <div id="l3Prices" style="display:grid;gap:5px"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">五类截流关键词 + 行动规则</h3>
+        <div id="l3Keywords" style="display:grid;gap:5px"></div>
+        <p class="muted" style="font-size:12.5px;margin:10px 0 0">先找 10 个需求场景 → 筛 20 个潜在用户 → 每人写"为什么值得触达" → 只设计一个钩子动作 → 把 20 个人全部记录（付费不是唯一结果）。</p>
       </div>
     </div>
 
@@ -237,6 +281,23 @@
     document.getElementById('l2Six').innerHTML = (L2.SIX_SCORES || []).map((d) => line(d.name, d.q, (L2.VETO || []).indexOf(d.name) >= 0)).join('');
     document.getElementById('l2Steps').innerHTML = (L2.FIVE_STEPS || []).map((s) => '<li><b>' + esc(s.name) + '</b>：' + esc(s.desc) + '</li>').join('');
     document.getElementById('l2Research').innerHTML = (L2.RESEARCH || []).map((s) => '<li><b>' + esc(s.name) + '</b>：' + esc(s.how) + '</li>').join('');
+
+    // 第 3 课：获客截流
+    const L3 = k.lesson3 || {};
+    document.getElementById('l3Ladder').innerHTML = (L3.LADDER || []).map((s) =>
+      '<div style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--text-dim)"><b style="color:' + (s.level >= 4 ? 'var(--gold)' : 'var(--cyan)') + '">' + s.level + ' · ' + esc(s.name) + '</b> ' + esc(s.signal) + '<br><span class="faint">' + esc(s.action) + '</span></div>').join('');
+    document.getElementById('l3Signals').innerHTML = (L3.SIGNALS || []).map((s) =>
+      '<div style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--text-dim)"><b style="color:' + (s.depth === '深层' ? 'var(--gold)' : 'var(--cyan)') + '">' + esc(s.name) + '</b> <span class="chip" style="font-size:10px;padding:1px 6px">' + esc(s.depth) + '</span><br>' + esc(s.ex) + '<br><span class="faint">' + esc(s.read) + '</span></div>').join('');
+    document.getElementById('l3Moments').innerHTML = (L3.MOMENTS || []).map((g) =>
+      '<div style="margin-bottom:5px"><b style="color:var(--cyan)">' + esc(g.type) + '</b>：' + g.items.map(esc).join(' / ') + '</div>').join('');
+    document.getElementById('l3Steps').innerHTML = (L3.THREE_STEPS || []).map((s) => '<li><b>' + esc(s.name) + '</b>：' + esc(s.desc) + '</li>').join('');
+    document.getElementById('l3Channels').innerHTML = (L3.CHANNELS5 || []).map((c) =>
+      '<div style="padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--text-dim)"><b style="color:var(--cyan)">' + esc(c.name) + '</b> · ' + esc(c.fit) + '<br><span class="faint">' + esc(c.signal) + '</span></div>').join('');
+    document.getElementById('l3Hook3').innerHTML = (L3.HOOK3 || []).map((h) => '<li>' + esc(h) + '</li>').join('');
+    document.getElementById('l3Prices').innerHTML = (L3.PRICE_LADDER || []).map((p) =>
+      '<div style="padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--text-dim)"><b style="color:var(--gold)">' + esc(p.price) + '</b> · ' + esc(p.role) + '</div>').join('');
+    document.getElementById('l3Keywords').innerHTML = (L3.KEYWORDS5 || []).map((k) =>
+      '<div style="padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--text-dim)"><b style="color:var(--cyan)">' + esc(k.name) + '</b>：' + esc(k.words) + '</div>').join('');
   };
 
   // 优先用静态数据（GitHub Pages 无后端）；本地也可用，接口仅作备用
