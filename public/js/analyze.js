@@ -24,12 +24,19 @@
     box.style.display = 'block';
     $('metricsGrid').innerHTML = '<div class="muted" style="grid-column:1/-1">正在计算…</div>';
     try {
-      const r = await fetch('/api/lead/analyze', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const j = await r.json();
-      if (!r.ok || !j.ok) throw new Error(j.error || '分析失败');
+      let j;
+      try {
+        const r = await fetch('/api/lead/analyze', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const body = await r.json();
+        if (!r.ok || !body.ok) throw new Error(body.error || '分析失败');
+        j = body;
+      } catch (apiErr) {
+        if (!window.LeadEngine) throw apiErr;
+        j = window.LeadEngine.analyze(payload); // Pages 无后端时本地计算
+      }
       render(j);
     } catch (e) {
       $('metricsGrid').innerHTML = '<div class="muted" style="grid-column:1/-1;color:var(--red)">' + esc(e.message) + '</div>';
