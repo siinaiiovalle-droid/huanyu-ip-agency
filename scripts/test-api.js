@@ -162,7 +162,7 @@ async function send(p, method, body, headers) {
   ok('删除后查询返回 404', gone.status === 404);
 
   // 静态页
-  for (const p of ['/', '/ip.html', '/ads.html', '/geo.html', '/topics.html', '/services.html', '/cases.html', '/about.html', '/admin.html', '/css/style.css', '/js/app.js', '/js/home.js']) {
+  for (const p of ['/', '/ip.html', '/ads.html', '/geo.html', '/geo-manual.html', '/topics.html', '/services.html', '/cases.html', '/about.html', '/admin.html', '/css/style.css', '/js/app.js', '/js/home.js']) {
     const r = await fetch(BASE + p);
     ok('静态资源 ' + p, r.status === 200, r.status);
   }
