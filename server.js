@@ -799,6 +799,7 @@ if (require.main === module) {
     console.log(`  首页          http://localhost:${PORT}/`);
     console.log(`  IP 建立与咨询 http://localhost:${PORT}/ip.html`);
     console.log(`  流量投放      http://localhost:${PORT}/ads.html`);
+    console.log(`  GEO 优化      http://localhost:${PORT}/geo.html`);
     console.log(`  选题会(栏目)  http://localhost:${PORT}/topics.html`);
     console.log(`  业务矩阵      http://localhost:${PORT}/services.html`);
     console.log(`  案例战绩      http://localhost:${PORT}/cases.html`);
